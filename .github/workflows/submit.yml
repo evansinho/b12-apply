@@ -1,0 +1,26 @@
+name: B12 Submission
+
+on:
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run submission script
+        env:
+          NAME: "Evanson Igiri"
+          EMAIL: "igiri.evanson@gmail.com"
+          RESUME_LINK: "https://linkedin.com/in/evanson-igiri"
+          REPOSITORY_LINK: "https://github.com/evansinho/b12-apply"
+        run: |
+          python submit.py
